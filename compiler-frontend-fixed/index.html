@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CompileX — Online Compiler</title>
+  <link rel="stylesheet" href="src/styles/main.css" />
+  <link rel="stylesheet" href="src/styles/editor.css" />
+  <link rel="stylesheet" href="src/styles/output.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== TOP NAVBAR ===== -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <div class="logo">
+        <span class="logo-icon">&#9654;</span>
+        <span class="logo-text">CompileX</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-lang="c">C</button>
+        <button class="nav-tab" data-lang="cpp">C++</button>
+        <button class="nav-tab" data-lang="java">Java</button>
+        <button class="nav-tab" data-lang="python">Python</button>
+      </nav>
+    </div>
+    <div class="navbar-right">
+      <select id="themeSelect" class="theme-select">
+        <option value="dark">Dark Theme</option>
+        <option value="light">Light Theme</option>
+        <option value="monokai">Monokai</option>
+      </select>
+      <button class="btn-run" id="runBtn">
+        <span>&#9654;</span> Run
+      </button>
+      <button class="btn-clear" id="clearBtn">Clear</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main class="main-layout">
+
+    <!-- LEFT: Code Editor Panel -->
+    <section class="editor-panel">
+      <div class="panel-header">
+        <span class="panel-title">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span id="fileLabel">main.c</span>
+        </span>
+        <div class="editor-tools">
+          <button class="tool-btn" id="formatBtn" title="Format Code">{ }</button>
+          <button class="tool-btn" id="copyBtn" title="Copy Code">&#128203;</button>
+        </div>
+      </div>
+
+      <div class="editor-body">
+        <!-- Line Numbers -->
+        <div class="line-numbers" id="lineNumbers"></div>
+
+        <!-- Textarea for code -->
+        <textarea class="code-input" id="codeInput" spellcheck="false" autocomplete="off"
+          placeholder="Write your code here..."></textarea>
+      </div>
+    </section>
+
+    <!-- RIGHT: Compiler Stages + Output -->
+    <section class="right-panel">
+
+      <!-- Compiler Phases Visualization -->
+      <div class="phases-panel">
+        <div class="panel-header">
+          <span class="panel-title">Compiler Phases</span>
+        </div>
+        <div class="phases-container" id="phasesContainer">
+          <div class="phase" id="phase-lexer">
+            <div class="phase-icon">&#128269;</div>
+            <div class="phase-name">Lexer</div>
+            <div class="phase-desc">Tokenization</div>
+            <div class="phase-status idle" id="status-lexer"></div>
+          </div>
+          <div class="phase-arrow">&#8594;</div>
+          <div class="phase" id="phase-parser">
+            <div class="phase-icon">&#127968;</div>
+            <div class="phase-name">Parser</div>
+            <div class="phase-desc">Syntax Tree</div>
+            <div class="phase-status idle" id="status-parser"></div>
+          </div>
+          <div class="phase-arrow">&#8594;</div>
+          <div class="phase" id="phase-semantic">
+            <div class="phase-icon">&#128200;</div>
+            <div class="phase-name">Semantic</div>
+            <div class="phase-desc">Analysis</div>
+            <div class="phase-status idle" id="status-semantic"></div>
+          </div>
+          <div class="phase-arrow">&#8594;</div>
+          <div class="phase" id="phase-codegen">
+            <div class="phase-icon">&#9881;</div>
+            <div class="phase-name">Code Gen</div>
+            <div class="phase-desc">Machine Code</div>
+            <div class="phase-status idle" id="status-codegen"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tokens Panel -->
+      <div class="tokens-panel">
+        <div class="panel-header">
+          <span class="panel-title">Tokens</span>
+          <span class="badge" id="tokenCount">0 tokens</span>
+        </div>
+        <div class="tokens-list" id="tokensList">
+          <span class="placeholder-text">Run code to see tokens...</span>
+        </div>
+      </div>
+
+      <!-- Output Panel -->
+      <div class="output-panel">
+        <div class="panel-header">
+          <span class="panel-title">Output</span>
+          <span class="badge badge-output" id="execTime">0ms</span>
+        </div>
+        <div class="output-body" id="outputBody">
+          <span class="placeholder-text">Output will appear here after running your code...</span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Status Bar -->
+  <footer class="status-bar">
+    <span id="statusMsg">Ready</span>
+    <span id="cursorPos">Line 1, Col 1</span>
+    <span id="langLabel">C</span>
+  </footer>
+
+  <script src="src/utils/lexer.js"></script>
+  <script src="src/utils/compiler.js"></script>
+  <script src="src/components/editor.js"></script>
+  <script src="src/components/runner.js"></script>
+  <script src="src/components/themes.js"></script>
+</body>
+</html>

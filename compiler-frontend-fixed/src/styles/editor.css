@@ -1,0 +1,70 @@
+/* ===== LINE NUMBERS ===== */
+.line-numbers {
+  padding: 14px 0;
+  min-width: 42px;
+  text-align: right;
+  font-family: var(--font-code);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  user-select: none;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.line-numbers span {
+  display: block;
+  padding-right: 10px;
+  padding-left: 6px;
+}
+
+/* ===== CODE TEXTAREA ===== */
+.code-input {
+  flex: 1;
+  padding: 14px 16px;
+  font-family: var(--font-code);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: none;
+  outline: none;
+  resize: none;
+  tab-size: 2;
+  caret-color: var(--accent);
+  overflow-y: auto;
+}
+
+.code-input::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ===== SYNTAX HIGHLIGHT LAYER ===== */
+.highlight-layer {
+  position: absolute;
+  inset: 0;
+  padding: 14px 16px;
+  font-family: var(--font-code);
+  font-size: 13px;
+  line-height: 1.6;
+  pointer-events: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* keyword */
+.hl-kw  { color: var(--accent); }
+/* string */
+.hl-str { color: var(--accent-orange); }
+/* number */
+.hl-num { color: var(--accent-yellow); }
+/* comment */
+.hl-cmt { color: var(--text-muted); font-style: italic; }
+/* function call */
+.hl-fn  { color: var(--accent-green); }
+/* type */
+.hl-ty  { color: var(--accent-teal); }
+/* punctuation */
+.hl-pu  { color: var(--accent-purple); }
